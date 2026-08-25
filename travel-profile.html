@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel profile — TravelAI Buddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/travel-profile.css" />
+</head>
+<body>
+  <div class="auth-bg" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo" aria-label="TravelAI Buddy home">
+        <span class="logo-mark" aria-hidden="true">✈</span>
+        <span class="logo-text">TravelAI<span class="logo-accent">Buddy</span></span>
+      </a>
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-overlay" id="navOverlay" hidden></div>
+    <nav class="nav-drawer" id="navDrawer" aria-label="Main navigation" hidden>
+      <div class="nav-drawer-head">
+        <span class="nav-drawer-title">Explore</span>
+        <button type="button" class="nav-close" id="navClose" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="nav-list">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="user-dashboard.html">User Dashboard</a></li>
+        <li><span class="nav-current" aria-current="page">Travel profile</span></li>
+        <li><a href="nlp-query.html">NLP query</a></li>
+        <li><a href="itinerary-planner.html">Plan My Trip</a></li>
+        <li><a href="destination-discovery.html">Destinations</a></li>
+        <li><a href="plan-detail-saved.html">My Plans</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="nav-drawer-foot">
+        <a href="login.html" class="btn btn-ghost btn-block">Login</a>
+        <a href="register.html" class="btn btn-primary btn-block">Register</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-main" id="main">
+    <div class="auth-wrap profile-wizard-wrap">
+      <div class="auth-card profile-wizard-card">
+        <header class="auth-card-header">
+          <p class="auth-eyebrow">Onboarding</p>
+          <h1 class="auth-title">Your travel profile</h1>
+          <p class="auth-sub">Three quick steps — we use this to personalize destinations, budgets, and itineraries.</p>
+        </header>
+
+        <div class="profile-progress" aria-live="polite">
+          <div class="profile-progress-track">
+            <div class="profile-progress-bar" id="progressBar"></div>
+          </div>
+          <p class="profile-step-label" id="stepLabel">Step 1 of 3 — Style &amp; budget</p>
+        </div>
+
+        <p class="profile-error" id="formError" hidden></p>
+
+        <section class="profile-step-panel" data-step="1" aria-labelledby="step1-title">
+          <h2 id="step1-title" class="visually-hidden">Style and budget</h2>
+          <span class="profile-field-label">Travel style <span aria-hidden="true">(pick any that fit)</span></span>
+          <div class="style-grid" role="group" aria-label="Travel styles">
+            <button type="button" class="style-toggle" data-value="adventure" aria-pressed="false">Adventure</button>
+            <button type="button" class="style-toggle" data-value="nature" aria-pressed="false">Nature</button>
+            <button type="button" class="style-toggle" data-value="luxury" aria-pressed="false">Luxury</button>
+            <button type="button" class="style-toggle" data-value="historical" aria-pressed="false">Historical</button>
+            <button type="button" class="style-toggle" data-value="family" aria-pressed="false">Family</button>
+            <button type="button" class="style-toggle" data-value="solo" aria-pressed="false">Solo</button>
+          </div>
+          <span class="profile-field-label" style="margin-top: 1.25rem;">Budget range</span>
+          <div class="budget-row" role="radiogroup" aria-label="Budget">
+            <label class="budget-option">
+              <input type="radio" name="budget" value="economy" />
+              <span>Economy</span>
+            </label>
+            <label class="budget-option">
+              <input type="radio" name="budget" value="standard" />
+              <span>Standard</span>
+            </label>
+            <label class="budget-option">
+              <input type="radio" name="budget" value="premium" />
+              <span>Premium</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="profile-step-panel" data-step="2" hidden aria-labelledby="step2-title">
+          <h2 id="step2-title" class="visually-hidden">Regions and duration</h2>
+          <span class="profile-field-label">Preferred regions / destinations</span>
+          <p class="auth-sub" style="margin: -0.35rem 0 0.75rem; font-size: 0.85rem;">Tap suggestions or type your own and add.</p>
+          <div class="region-presets" role="group" aria-label="Suggested regions">
+            <button type="button" class="region-preset" data-value="Northern Pakistan">Northern Pakistan</button>
+            <button type="button" class="region-preset" data-value="Gilgit-Baltistan">Gilgit-Baltistan</button>
+            <button type="button" class="region-preset" data-value="Khyber Pakhtunkhwa">Khyber Pakhtunkhwa</button>
+            <button type="button" class="region-preset" data-value="Punjab">Punjab</button>
+            <button type="button" class="region-preset" data-value="Sindh & Karachi">Sindh &amp; Karachi</button>
+            <button type="button" class="region-preset" data-value="Balochistan coast">Balochistan coast</button>
+            <button type="button" class="region-preset" data-value="Azad Kashmir">Azad Kashmir</button>
+            <button type="button" class="region-preset" data-value="International">International</button>
+            <button type="button" class="region-preset" data-value="Open to anywhere">Open to anywhere</button>
+          </div>
+          <div class="region-add-row">
+            <input type="text" class="form-input" id="regionCustomInput" placeholder="Add a place or region…" autocomplete="off" />
+            <button type="button" class="btn btn-ghost" id="btnAddRegion">Add</button>
+          </div>
+          <span class="profile-field-label">Selected</span>
+          <div class="region-list" id="regionList"></div>
+
+          <span class="profile-field-label" style="margin-top: 1.25rem;">Typical trip duration</span>
+          <div class="duration-list" role="radiogroup" aria-label="Trip duration">
+            <label class="duration-option">
+              <input type="radio" name="duration" value="weekend" />
+              <span>Weekend (2–3 days)</span>
+            </label>
+            <label class="duration-option">
+              <input type="radio" name="duration" value="long_weekend" />
+              <span>Long weekend (3–4 days)</span>
+            </label>
+            <label class="duration-option">
+              <input type="radio" name="duration" value="one_week" />
+              <span>About one week</span>
+            </label>
+            <label class="duration-option">
+              <input type="radio" name="duration" value="two_weeks" />
+              <span>Two weeks</span>
+            </label>
+            <label class="duration-option">
+              <input type="radio" name="duration" value="extended" />
+              <span>More than two weeks</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="profile-step-panel" data-step="3" hidden aria-labelledby="step3-title">
+          <h2 id="step3-title" class="visually-hidden">Review</h2>
+          <span class="profile-field-label">Summary</span>
+          <div class="profile-summary" id="summaryBody"></div>
+        </section>
+
+        <div class="profile-wizard-actions">
+          <button type="button" class="btn btn-ghost btn-back-hidden" id="btnBack">Back</button>
+          <button type="button" class="btn btn-primary" id="btnNext">Continue</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="container footer-bottom-inner" style="border: none; padding: 0;">
+    </div>
+  </footer>
+
+  <script src="js/travelai-api.js"></script>
+  <script src="js/travel-profile.js"></script>
+</body>
+</html>

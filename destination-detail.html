@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destination Detail | TravelAI Buddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/destination-detail.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo" aria-label="TravelAI Buddy home">
+        <span class="logo-mark" aria-hidden="true">✈</span>
+        <span class="logo-text">TravelAI<span class="logo-accent">Buddy</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="destination-discovery.html">Destinations</a></li>
+          <li><a href="itinerary-planner.html">Plan My Trip</a></li>
+          <li><a href="user-dashboard.html">User Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="detail-main">
+    <section class="detail-hero">
+      <div class="detail-hero-image" id="detailImage"></div>
+      <div class="detail-hero-content">
+        <p class="eyebrow">Destination Detail</p>
+        <h1 id="detailTitle">Destination</h1>
+        <p class="meta" id="detailMeta">City · Year-round</p>
+        <p class="description" id="detailDescription">Pick a destination from discovery page to view complete detail here.</p>
+        <div class="stats-row">
+          <span id="detailPrice">~ -- PKR</span>
+          <span id="detailRating">★ --</span>
+        </div>
+        <div class="cta-row">
+          <a href="itinerary-planner.html" id="planBtn" class="btn btn-primary">Plan this trip</a>
+          <a href="destination-discovery.html" class="btn btn-ghost">Back to destinations</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/travelai-api.js"></script>
+  <script src="js/destination-detail.js"></script>
+</body>
+</html>

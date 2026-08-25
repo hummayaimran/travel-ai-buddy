@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelAI Buddy — Smart Trips, Your Way</title>
+  <meta name="description" content="Plan personalized trips with AI. Natural language search, itineraries, and real-time travel insights." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="home.html" class="logo" aria-label="TravelAI Buddy home">
+        <span class="logo-mark" aria-hidden="true">✈</span>
+        <span class="logo-text">TravelAI<span class="logo-accent">Buddy</span></span>
+      </a>
+
+      <div class="header-actions">
+        <a href="user-dashboard.html" class="btn btn-ghost header-dash-link">User Dashboard</a>
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-overlay" id="navOverlay" hidden></div>
+    <nav class="nav-drawer" id="navDrawer" aria-label="Main navigation" hidden>
+      <div class="nav-drawer-head">
+        <span class="nav-drawer-title">Explore</span>
+        <button type="button" class="nav-close" id="navClose" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="nav-list">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="user-dashboard.html">User Dashboard</a></li>
+        <li><a href="travel-profile.html">Travel profile</a></li>
+        <li><a href="nlp-query.html">NLP query</a></li>
+        <li><a href="itinerary-planner.html">Plan My Trip</a></li>
+        <li><a href="destination-discovery.html">Destinations</a></li>
+        <li><a href="plan-detail-saved.html">My Plans</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="nav-drawer-foot">
+        <a href="login.html" class="btn btn-ghost btn-block">Login</a>
+        <a href="register.html" class="btn btn-primary btn-block">Register</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="greeting" id="greeting">Hey explorer — where to next?</p>
+        <p class="profile-cta" id="profileCta"><a href="travel-profile.html">Set your travel profile</a> for smarter picks · <a href="user-dashboard.html">User Dashboard</a> (plans &amp; overview)</p>
+        <h1 class="hero-title">Turn <em>whispers</em> of wanderlust into a real itinerary.</h1>
+        <p class="hero-lead">
+          Type like you talk. Our AI reads your budget, dates, and vibe — then builds destinations, days, and costs that actually fit <strong>you</strong>.
+        </p>
+
+        <form class="search-card" id="nlSearchForm" action="#" method="get">
+          <label class="visually-hidden" for="nlQuery">Describe your trip</label>
+          <div class="search-row">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="nlQuery"
+              name="q"
+              class="search-input"
+              placeholder="Plan a 3-day trip to northern Pakistan under 25,000 PKR…"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary search-submit">Search</button>
+          </div>
+          <p class="search-hint">Powered by NLP — we extract budget, duration, region &amp; style from your sentence. <a href="nlp-query.html">Open NLP query page →</a></p>
+        </form>
+
+        <div class="hero-cta-row">
+          <a href="itinerary-planner.html" class="btn btn-outline-light btn-lg">Plan My Trip</a>
+          <a href="#featured" class="btn btn-link-light">See trending picks ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section suggestions" aria-labelledby="suggestions-title">
+      <div class="container">
+        <h2 id="suggestions-title" class="section-title">Ideas on tap</h2>
+        <p class="section-sub">Tap a prompt — we’ll pre-fill your search. Your AI travel buddy is listening.</p>
+        <div class="chip-row" role="group" aria-label="Quick suggestions">
+          <button type="button" class="chip" data-prompt="Plan a 2 day weekend trip to Murree with good weather">
+            Ideal weekend destinations this month
+          </button>
+          <button type="button" class="chip" data-prompt="Best budget trip to Lahore under 20000 PKR for 3 days">
+            Best budget trips under 20,000 PKR
+          </button>
+          <button type="button" class="chip" data-prompt="Top rated adventure trip to Hunza hiking and mountains">
+            Top-rated adventure places near you
+          </button>
+          <button type="button" class="chip" data-prompt="Relaxing honeymoon trip to Kashmir under 80000 PKR">
+            Relaxing beach honeymoon ideas
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section featured" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="featured-title" class="section-title">Featured for you</h2>
+            <p class="section-sub">Blended from trends, ratings, and your travel style — cold-start? We start with crowd favourites in your region.</p>
+          </div>
+          <a href="destination-discovery.html" class="text-link">Browse all destinations →</a>
+        </div>
+        <div class="card-grid" id="featuredGrid">
+          <article class="dest-card">
+            <div class="dest-card-image" style="--img: url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=800&q=80');"></div>
+            <div class="dest-card-body">
+              <span class="dest-tag">Mountains · Nature</span>
+              <h3 class="dest-card-title">Hunza Valley</h3>
+              <p class="dest-card-meta">Peak season: Apr–Oct · Safety: High</p>
+              <p class="dest-card-text">Glacier views, apricot blossoms, and slow evenings by the Karakoram.</p>
+              <div class="dest-card-foot">
+                <span class="price-pill">From ~35k PKR</span>
+                <span class="rating" aria-label="4.9 out of 5">★ 4.9</span>
+              </div>
+            </div>
+          </article>
+          <article class="dest-card">
+            <div class="dest-card-image" style="--img: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80');"></div>
+            <div class="dest-card-body">
+              <span class="dest-tag">Adventure · Lakes</span>
+              <h3 class="dest-card-title">Naran &amp; Kaghan</h3>
+              <p class="dest-card-meta">Best: May–Sep · Road trips</p>
+              <p class="dest-card-text">Lake Saif-ul-Malook, jeep tracks, and crisp mountain air without flying far.</p>
+              <div class="dest-card-foot">
+                <span class="price-pill">From ~22k PKR</span>
+                <span class="rating" aria-label="4.7 out of 5">★ 4.7</span>
+              </div>
+            </div>
+          </article>
+          <article class="dest-card">
+            <div class="dest-card-image" style="--img: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80');"></div>
+            <div class="dest-card-body">
+              <span class="dest-tag">Weekend · Hills</span>
+              <h3 class="dest-card-title">Murree &amp; Galiyat</h3>
+              <p class="dest-card-meta">Year-round · Family friendly</p>
+              <p class="dest-card-text">Pine trails, misty mornings — perfect when you only have two days to breathe.</p>
+              <div class="dest-card-foot">
+                <span class="price-pill">From ~15k PKR</span>
+                <span class="rating" aria-label="4.5 out of 5">★ 4.5</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+<section class="section weather-block" aria-labelledby="weather-title">
+  <div class="container">
+    <h2 id="weather-title" class="section-title">Weather highlights</h2>
+    <p class="section-sub">
+      Live snapshots — we’ll fold this into your itinerary when skies shift.
+    </p>
+
+  <div class="weather-grid">
+
+  <article class="weather-card">
+    <h3 class="weather-city">Islamabad</h3>
+    <p class="weather-temp" data-city="Islamabad">Loading...</p>
+    <p class="weather-desc" data-city-desc="Islamabad">
+      Getting live weather...
+    </p>
+  </article>
+
+  <article class="weather-card">
+    <h3 class="weather-city">Lahore</h3>
+    <p class="weather-temp" data-city="Lahore">Loading...</p>
+    <p class="weather-desc" data-city-desc="Lahore">
+      Getting live weather...
+    </p>
+  </article>
+
+  <article class="weather-card">
+    <h3 class="weather-city">Karachi</h3>
+    <p class="weather-temp" data-city="Karachi">Loading...</p>
+    <p class="weather-desc" data-city-desc="Karachi">
+      Getting live weather...
+    </p>
+  </article>
+
+  <article class="weather-card">
+    <h3 class="weather-city">Skardu</h3>
+    <p class="weather-temp" data-city="Skardu">Loading...</p>
+    <p class="weather-desc" data-city-desc="Skardu">
+      Getting live weather...
+    </p>
+  </article>
+
+</div>
+<section>
+    <section class="section advisories" aria-labelledby="advisories-title">
+      <div class="container">
+        <h2 id="advisories-title" class="section-title">Travel advisories</h2>
+        <p class="section-sub">Live signals generated from current weather data — always verify before you book.</p>
+        <ul class="advisory-list" id="advisoryList">
+          <li class="advisory-item advisory-low">
+            <span class="advisory-badge">Info</span>
+            <div>Loading live advisories…</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+</section>
+
+    <section class="cta-band" aria-labelledby="cta-band-title">
+      <div class="container cta-band-inner">
+        <div>
+          <h2 id="cta-band-title" class="cta-band-title">Ready when you are.</h2>
+          <p class="cta-band-text">One click to the planner — maps, budget, and day-by-day order included.</p>
+        </div>
+        <a href="itinerary-planner.html" class="btn btn-light btn-lg">Plan My Trip</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="home.html" class="logo logo-footer">
+          <span class="logo-mark" aria-hidden="true">✈</span>
+          <span class="logo-text">TravelAI<span class="logo-accent">Buddy</span></span>
+        </a>
+        <p class="footer-tagline">Your AI for budgets, routes, and memories — not a travel agency, just smarter planning.</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="user-dashboard.html">User Dashboard</a></li>
+          <li><a href="travel-profile.html">Travel profile</a></li>
+          <li><a href="nlp-query.html">NLP query</a></li>
+          <li><a href="itinerary-planner.html">Plan My Trip</a></li>
+          <li><a href="destination-discovery.html">Destinations</a></li>
+          <li><a href="plan-detail-saved.html">My Plans</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Project</h3>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@travelaibuddy.demo">hello@travelaibuddy.demo</a></li>
+          <li><a href="about.html" rel="noopener">FYP Repository</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright">Plan less, explore more — your next unforgettable journey starts with TravelAI Buddy.</p>
+        <!-- <p class="attributions">Weather &amp; maps: connect APIs (e.g. OpenWeatherMap, Google Maps / Leaflet) for production.</p> -->
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/travelai-api.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

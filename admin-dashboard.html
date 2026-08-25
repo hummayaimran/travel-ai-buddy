@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — TravelAI Buddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin-dashboard.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="home.html"><span>TravelAI</span> Buddy</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="user-dashboard.html">User Dashboard</a></li>
+          <li><a href="admin-dashboard.html" aria-current="page">Admin Dashboard</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page-main">
+    <section class="panel">
+      <p class="eyebrow">Admin Area</p>
+      <h1>Admin Dashboard</h1>
+      <p class="lead">Monitor users, plans, and feedback — and manage destination data.</p>
+    </section>
+
+    <section class="stats-grid" aria-label="Admin stats">
+      <article class="stat-card">
+        <p class="label">Total users</p>
+        <p class="value" id="adminUsers">0</p>
+      </article>
+      <article class="stat-card">
+        <p class="label">Saved plans</p>
+        <p class="value" id="adminPlans">0</p>
+      </article>
+      <article class="stat-card">
+        <p class="label">Feedback messages</p>
+        <p class="value" id="adminFeedback">0</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Latest feedback</h2>
+      <div id="feedbackList" class="list-block"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Latest saved plans</h2>
+      <div id="planList" class="list-block"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Manage Destinations</h2>
+      <p class="lead" id="destAuthNotice" style="display:none; color:#b91c1c;">
+        Admin login required to add, edit, or delete destinations.
+      </p>
+
+      <form id="destinationForm" class="destination-form">
+        <input type="hidden" id="destEditingSlug" value="" />
+
+        <label>
+          Slug (unique id, e.g. "hunza-valley")
+          <input type="text" id="destSlug" required />
+        </label>
+        <label>
+          Title
+          <input type="text" id="destTitle" required />
+        </label>
+        <label>
+          Meta (short tag line, e.g. "North · Apr-Oct · Safe")
+          <input type="text" id="destMeta" />
+        </label>
+        <label>
+          Description
+          <textarea id="destDescription" rows="3" required></textarea>
+        </label>
+        <label>
+          Price (display text, e.g. "~35k PKR")
+          <input type="text" id="destPrice" />
+        </label>
+        <label>
+          Rating (display text, e.g. "★ 4.9")
+          <input type="text" id="destRating" />
+        </label>
+        <label>
+          Region
+          <select id="destRegion" required>
+            <option value="">Select region</option>
+            <option value="north">North</option>
+            <option value="city">City</option>
+            <option value="coast">Coast</option>
+          </select>
+        </label>
+        <label>
+          Image URL
+          <input type="text" id="destImage" placeholder="https://..." />
+        </label>
+
+        <fieldset class="checkbox-group">
+          <legend>Styles</legend>
+          <label><input type="checkbox" value="adventure" class="destStyleCheck" /> Adventure</label>
+          <label><input type="checkbox" value="nature" class="destStyleCheck" /> Nature</label>
+          <label><input type="checkbox" value="culture" class="destStyleCheck" /> Culture</label>
+          <label><input type="checkbox" value="family" class="destStyleCheck" /> Family</label>
+          <label><input type="checkbox" value="relaxation" class="destStyleCheck" /> Relaxation</label>
+          <label><input type="checkbox" value="historical" class="destStyleCheck" /> Historical</label>
+          <label><input type="checkbox" value="trekking" class="destStyleCheck" /> Trekking</label>
+          <label><input type="checkbox" value="city" class="destStyleCheck" /> City</label>
+          <label><input type="checkbox" value="food" class="destStyleCheck" /> Food</label>
+          <label><input type="checkbox" value="romance" class="destStyleCheck" /> Romance</label>
+          <label><input type="checkbox" value="spiritual" class="destStyleCheck" /> Spiritual</label>
+        </fieldset>
+
+        <fieldset class="checkbox-group">
+          <legend>Budget tiers</legend>
+          <label><input type="checkbox" value="economy" class="destBudgetCheck" /> Economy</label>
+          <label><input type="checkbox" value="standard" class="destBudgetCheck" /> Standard</label>
+          <label><input type="checkbox" value="premium" class="destBudgetCheck" /> Premium</label>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="destSubmitBtn">Add Destination</button>
+          <button class="btn btn-ghost" type="button" id="destCancelBtn" style="display:none;">Cancel Edit</button>
+        </div>
+        <p id="destFormMessage" class="plan-message" aria-live="polite"></p>
+      </form>
+
+      <h3>Existing destinations</h3>
+      <div id="destinationsList" class="list-block">
+        <p>Loading destinations…</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/travelai-api.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Django>=5.0,<6.0
+pymongo>=4.6,<5.0
+requests>=2.31,<3.0
+numpy>=1.26,<3.0
+spacy>=3.7.2,<3.9
+scikit-learn>=1.4.0,<1.6.0
+google-auth>=2.23,<3.0
+# TensorFlow: wheels exist for Python 3.9–3.12. On 3.13+ skip or install manually.
+tensorflow-cpu>=2.16.0,<2.18.0; python_version < "3.13"

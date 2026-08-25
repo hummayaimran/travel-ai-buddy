@@ -1,0 +1,194 @@
+@import url("home.css");
+
+.destination-discovery-main {
+  min-height: calc(100vh - var(--header-h));
+  padding: clamp(1.75rem, 4vw, 2.75rem) 0 clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.destination-discovery-inner {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.destination-discovery-head {
+  margin-bottom: 1.35rem;
+}
+
+.destination-discovery-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.6vw, 2.2rem);
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+.destination-discovery-sub {
+  margin: 0;
+  color: var(--color-text-muted);
+  max-width: 65ch;
+}
+
+.discovery-filters {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+  margin-top: 1.4rem;
+  margin-bottom: 1.4rem;
+}
+
+@media (min-width: 860px) {
+  .discovery-filters {
+    grid-template-columns: 1.1fr 0.8fr 0.9fr 1fr;
+  }
+}
+
+.discovery-field label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--color-text-muted);
+}
+
+.discovery-field select,
+.discovery-field input {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  font-family: inherit;
+}
+
+.discovery-field select:focus,
+.discovery-field input:focus {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+.discovery-count {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.discovery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 700px) {
+  .discovery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1040px) {
+  .discovery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.discovery-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.discovery-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+}
+
+.discovery-card.is-clickable {
+  cursor: pointer;
+}
+
+.discovery-card.is-clickable:focus-visible {
+  outline: 2px solid #24c5d8;
+  outline-offset: 2px;
+}
+
+.discovery-card-image {
+  height: 170px;
+  background-image: var(--img);
+  background-size: cover;
+  background-position: center;
+}
+
+.discovery-card-body {
+  padding: 1rem 1rem 1.15rem;
+}
+
+.discovery-card-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 0.25rem;
+}
+
+.discovery-card-meta {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.discovery-card-text {
+  margin: 0 0 0.8rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.discovery-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.discovery-chip {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  color: var(--color-sky);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.discovery-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.discovery-price {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-sand);
+}
+
+.discovery-rating {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.discovery-empty {
+  padding: 1.2rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.nav-list .nav-current {
+  display: block;
+  padding: 0.85rem 0;
+  color: var(--color-teal);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-border);
+}

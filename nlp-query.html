@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLP query — TravelAI Buddy</title>
+  <meta name="description" content="Natural language travel search — demo entity extraction for your FYP NLP module." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/nlp-query.css" />
+</head>
+<body>
+  <div class="auth-bg" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo" aria-label="TravelAI Buddy home">
+        <span class="logo-mark" aria-hidden="true">✈</span>
+        <span class="logo-text">TravelAI<span class="logo-accent">Buddy</span></span>
+      </a>
+      <div class="header-actions">
+        <a href="user-dashboard.html" class="btn btn-ghost header-dash-link">User Dashboard</a>
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-overlay" id="navOverlay" hidden></div>
+    <nav class="nav-drawer" id="navDrawer" aria-label="Main navigation" hidden>
+      <div class="nav-drawer-head">
+        <span class="nav-drawer-title">Explore</span>
+        <button type="button" class="nav-close" id="navClose" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="nav-list">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="user-dashboard.html">User Dashboard</a></li>
+        <li><span class="nav-current" aria-current="page">NLP query</span></li>
+        <li><a href="travel-profile.html">Travel profile</a></li>
+        <li><a href="itenerary-planner.html">Plan My Trip</a></li>
+        <li><a href="destination-discovery.html">Destinations</a></li>
+        <li><a href="plan-detail-saved.html">My Plans</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="nav-drawer-foot">
+        <a href="login.html" class="btn btn-ghost btn-block">Login</a>
+        <a href="register.html" class="btn btn-primary btn-block">Register</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="nlp-page" id="main">
+    <div class="nlp-inner">
+      <header class="nlp-page-head">
+        <p class="auth-eyebrow">Natural language</p>
+        <h1>Ask in plain English — see what the NLP layer understands</h1>
+        <p class="nlp-lead">
+          This page is your <strong>NLP lab</strong> for the FYP: type a sentence like on the home search bar. A <strong>demo rule-based parser</strong> extracts intent, duration, budget, region, and activity — the same slots your backend would fill with spaCy, BERT, or HuggingFace models later.
+        </p>
+      </header>
+
+      <div class="nlp-form-card">
+        <label class="nlp-label" for="nlpQueryText">Your query</label>
+        <textarea
+          id="nlpQueryText"
+          class="nlp-textarea"
+          placeholder="Example: Plan a 3-day adventure trip near Islamabad under 20k PKR for hiking…"
+          rows="5"
+        ></textarea>
+        <div class="nlp-chip-row" role="group" aria-label="Example queries">
+          <button type="button" class="chip" data-prompt="Plan a 3-day trip to northern Pakistan under 25,000 PKR">
+            3-day north · 25k
+          </button>
+          <button type="button" class="chip" data-prompt="Find a relaxing beach destination for a honeymoon under 80000 PKR">
+            Beach honeymoon · 80k
+          </button>
+          <button type="button" class="chip" data-prompt="Recommend cultural places in Lahore for a weekend with family">
+            Lahore culture · weekend · family
+          </button>
+          <button type="button" class="chip" data-prompt="How much would a one week trip to Hunza cost on a budget?">
+            Hunza · 1 week · budget check
+          </button>
+        </div>
+        <div class="nlp-actions">
+          <button type="button" class="btn btn-primary" id="nlpRunBtn">Run demo extraction</button>
+          <a href="home.html" class="btn btn-ghost">Back to home</a>
+        </div>
+        <!-- <p class="nlp-hint">Production: POST this text to your API → NLP pipeline → pass structured JSON to recommendation &amp; itinerary modules.</p> -->
+      </div>
+
+      <section class="nlp-results" id="nlpResults" hidden aria-labelledby="nlp-results-title">
+        <h2 class="nlp-results-title" id="nlp-results-title">Extracted entities</h2>
+        <p class="nlp-results-sub">Transparency for supervisors — not a trained ML model in this static demo.</p>
+        <div class="nlp-entity-grid"></div>
+        <div class="nlp-next-row">
+          <span class="nlp-hint" style="margin: 0; flex: 1; min-width: 12rem;">Next step in app flow:</span>
+          <a href="itenerary-planner.html" class="btn btn-primary">Send to planner</a>
+          <a href="destination-discovery.html" class="btn btn-ghost">Search destinations</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="container footer-bottom-inner" style="border: none; padding: 0;">
+    </div>
+  </footer>
+
+  <script src="js/travelai-api.js"></script>
+  <script src="js/nlp-query.js"></script>
+</body>
+</html>

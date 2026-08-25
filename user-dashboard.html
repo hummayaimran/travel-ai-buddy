@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard — TravelAI Buddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo" aria-label="TravelAI Buddy home">
+        <span class="logo-mark" aria-hidden="true">✈</span>
+        <span class="logo-text">TravelAI<span class="logo-accent">Buddy</span></span>
+      </a>
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-overlay" id="navOverlay" hidden></div>
+    <nav class="nav-drawer" id="navDrawer" aria-label="Main navigation" hidden>
+      <div class="nav-drawer-head">
+        <span class="nav-drawer-title">Explore</span>
+        <button type="button" class="nav-close" id="navClose" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="nav-list">
+        <li><a href="home.html">Home</a></li>
+        <li><span class="nav-current" aria-current="page">User Dashboard</span></li>
+        <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+        <li><a href="travel-profile.html">Travel profile</a></li>
+        <li><a href="nlp-query.html">NLP query</a></li>
+        <li><a href="itenerary-planner.html">Plan My Trip</a></li>
+        <li><a href="destination-discovery.html">Destinations</a></li>
+        <li><a href="plan-detail-saved.html">My Plans</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="nav-drawer-foot">
+        <a href="login.html" class="btn btn-ghost btn-block">Login</a>
+        <a href="register.html" class="btn btn-primary btn-block">Register</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="dashboard-main" id="main">
+    <div class="dashboard-inner">
+      <header class="dashboard-page-head">
+        <p class="auth-eyebrow">Overview</p>
+        <h1>User Dashboard</h1>
+        <p class="dashboard-lead" id="dashGreeting">Loading…</p>
+      </header>
+
+      <div class="dashboard-stats" role="region" aria-label="Summary stats">
+        <article class="dash-stat-card">
+          <p class="dash-stat-label">Saved plans</p>
+          <p class="dash-stat-value" id="statPlans">0</p>
+          <p class="dash-stat-hint">Itineraries you’ve saved</p>
+        </article>
+        <article class="dash-stat-card">
+          <p class="dash-stat-label">Travel profile</p>
+          <p class="dash-stat-value" id="statProfile" style="font-size: 1.35rem;">—</p>
+          <p class="dash-stat-hint">Needed for AI personalization</p>
+        </article>
+        <article class="dash-stat-card">
+          <p class="dash-stat-label">Usual trip length</p>
+          <p class="dash-stat-value" id="statDuration" style="font-size: 1.25rem;">—</p>
+          <p class="dash-stat-hint">From your profile</p>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="dashboard-card" aria-labelledby="dash-profile-title">
+          <h2 id="dash-profile-title">Travel profile</h2>
+          <p class="dash-profile-empty" id="profileSummaryEmpty">No profile saved yet. Complete it so recommendations match your style and budget.</p>
+          <ul class="dash-profile-lines" id="profileSummaryList" hidden></ul>
+          <p style="margin: 1rem 0 0;">
+            <a href="travel-profile.html" class="btn btn-primary">Edit travel profile</a>
+          </p>
+        </section>
+
+        <section class="dashboard-card" aria-labelledby="dash-actions-title">
+          <h2 id="dash-actions-title">Quick actions</h2>
+          <div class="dash-actions">
+            <a href="home.html" class="btn btn-ghost">Search &amp; home</a>
+            <a href="nlp-query.html" class="btn btn-ghost">NLP query lab</a>
+            <a href="itenerary-planner.html" class="btn btn-ghost">Plan My Trip</a>
+            <a href="destination-discovery.html" class="btn btn-ghost">Browse destinations</a>
+            <a href="plan-detail-saved.html" class="btn btn-ghost">My Plans</a>
+          </div>
+        </section>
+
+        <section class="dashboard-card dashboard-card-wide" aria-labelledby="dash-plans-title">
+          <h2 id="dash-plans-title">My plans</h2>
+          <div id="plansSection"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="container footer-bottom-inner" style="border: none; padding: 0;">
+      <p class="copyright" style="margin: 0;">© <span id="year"></span> TravelAI Buddy · <a href="home.html">Home</a> · <a href="user-dashboard.html">User Dashboard</a></p>
+    </div>
+  </footer>
+
+  <script src="js/travelai-api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

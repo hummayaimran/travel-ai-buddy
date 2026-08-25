@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Feedback | TravelAI Buddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/contact-feedback.css" />
+</head>
+<body>
+
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="home.html"><span>TravelAI</span> Buddy</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="destination-discovery.html">Destinations</a></li>
+          <li><a href="itenerary-planner.html">Plan My Trip</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="feedback.html" aria-current="page">Feedback</a>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page-main">
+    <section class="panel">
+      <p class="eyebrow">Contact us</p>
+      <h1>Feedback</h1>
+      <p>
+        Your feedback helps improve TravelAI Buddy. Fill the form below and we will include your suggestions in the next version.
+      </p>
+    </section>
+
+    <section class="panel">
+      <form class="feedback-form" id="feedbackForm">
+        <label>
+          Name
+          <input type="text" id="fbName" required />
+        </label>
+        <label>
+          Email
+          <input type="email" id="fbEmail" required />
+        </label>
+        <label>
+          Feedback type
+          <select id="fbType" required>
+            <option value="general">General feedback</option>
+            <option value="bug">Bug report</option>
+            <option value="feature">Feature request</option>
+          </select>
+        </label>
+        <label>
+          Message
+          <textarea id="fbMessage" rows="5" required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Submit feedback</button>
+      </form>
+      <p id="feedbackStatus" class="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="js/travelai-api.js"></script>
+  <script src="js/feedback.js"></script>
+</body>
+</html>

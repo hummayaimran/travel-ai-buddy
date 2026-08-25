@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan Detail (Saved) | TravelAI Buddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/plan-detail-saved.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo">TravelAI<span>Buddy</span></a>
+      <nav>
+        <a href="user-dashboard.html">User Dashboard</a>
+        <a href="itinerary-planner.html">Plan My Trip</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <p id="sharedBanner" class="shared-banner" hidden>
+      👀 You're viewing a shared trip plan — read-only.
+      <a href="itinerary-planner.html">Plan your own trip →</a>
+    </p>
+
+    <section class="card">
+      <p class="eyebrow">Saved Plan</p>
+      <h1 id="planTitle">Plan detail</h1>
+      <p id="planMeta" class="meta">Loading...</p>
+      <p id="planDate" class="meta"></p>
+      <h2>Itinerary</h2>
+      <ul id="planDays" class="itinerary-list"></ul>
+      <p id="emptyState" class="empty" hidden>No saved plan found. Please save one from planner.</p>
+      <p id="deleteMessage" class="meta" aria-live="polite"></p>
+      <p id="shareMessage" class="meta" aria-live="polite"></p>
+      <div class="actions">
+        <a href="itinerary-planner.html" class="btn btn-primary">Create another plan</a>
+        <a href="user-dashboard.html" class="btn btn-ghost">Back to user dashboard</a>
+        <button type="button" id="sharePlanBtn" class="btn btn-ghost">Share Plan</button>
+        <button type="button" id="deletePlanBtn" class="btn btn-danger">Delete Plan</button>
+      </div>
+    </section>
+
+    <section class="card card-alt" id="otherPlansSection">
+      <h2>Your Other Saved Plans</h2>
+      <ul id="allPlansList" class="plans-list"></ul>
+      <p id="noPlansList" class="empty">No other saved plans. <a href="itinerary-planner.html">Create one</a></p>
+    </section>
+  </main>
+
+  <script src="js/travelai-api.js"></script>
+  <script src="js/plan-detail-saved.js"></script>
+</body>
+</html>

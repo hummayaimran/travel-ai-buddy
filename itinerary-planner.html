@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan My Trip | TravelAI Buddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="css/itenerary-planner.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="home.html"><span>TravelAI</span> Buddy</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="destination-discovery.html">Destinations</a></li>
+          <li><a href="itinerary-planner.html" aria-current="page">Plan My Trip</a></li>
+          <li><a href="user-dashboard.html">User Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="planner-hero container">
+      <p class="eyebrow">Itenerary Planner</p>
+      <h1>Plan My Trip</h1>
+      <p class="hero-text">Build a simple day-by-day travel plan based on destination, budget, and trip style.</p>
+    </section>
+
+    <section class="planner-panel container" aria-label="Trip planner form">
+      <form id="plannerForm" class="planner-form">
+        <label>
+          Destination
+          <input type="text" id="destination" placeholder="e.g. Hunza, Karachi, Peshawar" required />
+        </label>
+        <label>
+          Days
+          <input type="number" id="days" min="1" max="15" value="3" required />
+        </label>
+        <label>
+          Budget
+          <select id="budget" required>
+            <option value="">Select budget tier</option>
+            <option value="economy">Economy (up to 20,000 PKR)</option>
+            <option value="standard">Standard (20,001–40,000 PKR)</option>
+            <option value="premium">Premium (above 40,000 PKR)</option>
+          </select>
+        </label>
+
+        <label>
+          Style
+          <select id="style" required>
+            <option value="">Select style</option>
+            <option value="adventure">Adventure</option>
+            <option value="nature">Nature</option>
+            <option value="culture">Culture</option>
+            <option value="family">Family</option>
+            <option value="relaxation">Relaxation</option>
+          </select>
+        </label>
+
+        <button class="btn btn-primary" type="submit">Generate Plan</button>
+        <button class="btn btn-ghost" type="button" id="savePlanBtn" disabled>Save Plan</button>
+      </form>
+    </section>
+
+    <section class="container result-wrap" aria-live="polite">
+      <h2>Your Trip Plan</h2>
+      <div id="planResult" class="plan-result">
+        <p>Fill the form and click <strong>Generate Plan</strong> to create your itinerary.</p>
+      </div>
+      <div id="tripMap" class="trip-map"></div>
+      <p id="planMessage" class="plan-message" aria-live="polite"></p>
+    </section>
+
+    <section class="container result-wrap" aria-live="polite">
+      <h2>Your Saved Plans</h2>
+      <div id="savedPlansList" class="saved-plans-list">
+        <p>No saved plans yet. Generate and save your first plan above.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/travelai-api.js"></script>
+  <script src="js/itinerary-planner.js"></script>
+</body>
+</html>

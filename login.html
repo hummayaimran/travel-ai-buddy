@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in — TravelAI Buddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+  
+<body>
+
+  <div class="auth-bg" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo" aria-label="TravelAI Buddy home">
+        <span class="logo-mark" aria-hidden="true">✈</span>
+        <span class="logo-text">TravelAI<span class="logo-accent">Buddy</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="btn btn-ghost is-active-page" aria-current="page">Login</span>
+        <a href="register.html" class="btn btn-primary">Register</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-overlay" id="navOverlay" hidden></div>
+    <nav class="nav-drawer" id="navDrawer" aria-label="Main navigation" hidden>
+      <div class="nav-drawer-head">
+        <span class="nav-drawer-title">Explore</span>
+        <button type="button" class="nav-close" id="navClose" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="nav-list">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="user-dashboard.html">User Dashboard</a></li>
+        <li><a href="travel-profile.html">Travel profile</a></li>
+        <li><a href="nlp-query.html">NLP query</a></li>
+        <li><a href="itinerary-planner.html">Plan My Trip</a></li>
+        <li><a href="destination-discovery.html">Destinations</a></li>
+        <li><a href="plan-detail-saved.html">My Plans</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="nav-drawer-foot">
+        <span class="btn btn-ghost btn-block is-active-page" aria-current="page">Login</span>
+        <a href="register.html" class="btn btn-primary btn-block">Register</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-main" id="main">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <header class="auth-card-header">
+          <p class="auth-eyebrow">Welcome back</p>
+          <h1 class="auth-title">Log in to your journeys</h1>
+          <p class="auth-sub">Pick up saved plans, sync preferences, and let the AI remember how you like to travel.</p>
+        </header>
+
+        <form class="auth-form" id="loginForm" action="#" method="post" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email</label>
+            <input class="form-input" type="email" id="loginEmail" name="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input class="form-input" type="password" id="loginPassword" name="password" autocomplete="current-password" required placeholder="••••••••" />
+          </div>
+          <div class="form-row-inline">
+            <label class="form-check">
+              <input type="checkbox" name="remember" id="remember" />
+              Remember me
+            </label>
+            <a class="link-muted" href="forgot-password.html">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Sign in</button>
+        </form>
+
+        <p class="auth-divider" role="presentation"><span>or continue with</span></p>
+        <div id="googleButtonContainer" style="display: flex; justify-content: center;"></div>
+
+        <p class="auth-switch">
+          New here? <a href="register.html">Create an account</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="container footer-bottom-inner" style="border: none; padding: 0;">
+      <p class="copyright" style="margin: 0;">© <span id="year"></span> TravelAI Buddy · <a href="home.html">Home</a> · <a href="user-dashboard.html">User Dashboard</a> · <a href="nlp-query.html">NLP</a></p>
+    </div>
+  </footer>
+
+  <script src="https://accounts.google.com/gsi/client"></script>  <script src="js/travelai-api.js"></script>
+  <script src="js/google-auth.js"></script>
+  <script src="js/login.js"></script>
+
+</body>
+</html>

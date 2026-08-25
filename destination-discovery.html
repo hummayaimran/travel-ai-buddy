@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destination discovery — TravelAI Buddy</title>
+  <meta name="description" content="Browse and filter destinations by budget, style, and region." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/destination-discovery.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo" aria-label="TravelAI Buddy home">
+        <span class="logo-mark" aria-hidden="true">✈</span>
+        <span class="logo-text">TravelAI<span class="logo-accent">Buddy</span></span>
+      </a>
+      <div class="header-actions">
+        <a href="user-dashboard.html" class="btn btn-ghost header-dash-link">User Dashboard</a>
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-overlay" id="navOverlay" hidden></div>
+    <nav class="nav-drawer" id="navDrawer" aria-label="Main navigation" hidden>
+      <div class="nav-drawer-head">
+        <span class="nav-drawer-title">Explore</span>
+        <button type="button" class="nav-close" id="navClose" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="nav-list">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="user-dashboard.html">User Dashboard</a></li>
+        <li><a href="travel-profile.html">Travel profile</a></li>
+        <li><a href="nlp-query.html">NLP query</a></li>
+        <li><a href="itenerary-planner.html">Plan My Trip</a></li>
+        <li><span class="nav-current" aria-current="page">Destinations</span></li>
+        <li><a href="plan-detail-saved.html">My Plans</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="nav-drawer-foot">
+        <a href="login.html" class="btn btn-ghost btn-block">Login</a>
+        <a href="register.html" class="btn btn-primary btn-block">Register</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="destination-discovery-main" id="main">
+    <div class="destination-discovery-inner">
+      <header class="destination-discovery-head">
+        <p class="auth-eyebrow">Destination recommendation</p>
+        <h1>Destination discovery</h1>
+        <p class="destination-discovery-sub">
+          Filter smart suggestions by budget, travel style, and region. This is the browse layer for your recommendation module.
+        </p>
+      </header>
+
+      <section class="discovery-filters" aria-label="Destination filters">
+        <div class="discovery-field">
+          <label for="filterBudget">Budget</label>
+          <select id="filterBudget">
+            <option value="">Any</option>
+            <option value="economy">Economy</option>
+            <option value="standard">Standard</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+        <div class="discovery-field">
+          <label for="filterStyle">Style</label>
+          <select id="filterStyle">
+            <option value="">Any</option>
+            <option value="adventure">Adventure</option>
+            <option value="nature">Nature</option>
+            <option value="family">Family</option>
+            <option value="luxury">Luxury</option>
+            <option value="culture">Culture</option>
+          </select>
+        </div>
+        <div class="discovery-field">
+          <label for="filterRegion">Region</label>
+          <select id="filterRegion">
+            <option value="">Any</option>
+            <option value="north">Northern areas</option>
+            <option value="city">City breaks</option>
+            <option value="coast">Coastal</option>
+          </select>
+        </div>
+        <div class="discovery-field">
+          <label for="filterSearch">Search</label>
+          <input id="filterSearch" type="text" placeholder="Hunza, beach, family..." />
+        </div>
+      </section>
+
+      <p class="discovery-count" id="discoveryCount">Loading destinations...</p>
+
+      <section class="discovery-grid" id="discoveryGrid"></section>
+
+      <p class="discovery-empty" id="discoveryEmpty" hidden>
+        No destination matches these filters. Try widening budget/style or remove search text.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="container footer-bottom-inner" style="border: none; padding: 0;">
+    </div>
+  </footer>
+
+  <script src="js/destination-discovery.js"></script>
+</body>
+</html>
